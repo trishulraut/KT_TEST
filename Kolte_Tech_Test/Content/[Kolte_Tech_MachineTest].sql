@@ -1,0 +1,128 @@
+
+/****** Object:  Database [Kolte_Tech_MachineTest]    Script Date: 12-01-2026 03:13:03 ******/
+CREATE DATABASE [Kolte_Tech_MachineTest]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'Kolte_Tech_MachineTest', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL15.MSSQLSERVER\MSSQL\DATA\Kolte_Tech_MachineTest.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'Kolte_Tech_MachineTest_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL15.MSSQLSERVER\MSSQL\DATA\Kolte_Tech_MachineTest_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET COMPATIBILITY_LEVEL = 150
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [Kolte_Tech_MachineTest].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET RECOVERY FULL 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET  MULTI_USER 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+EXEC sys.sp_db_vardecimal_storage_format N'Kolte_Tech_MachineTest', N'ON'
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET QUERY_STORE = OFF
+GO
+USE [Kolte_Tech_MachineTest]
+GO
+/****** Object:  Table [dbo].[Employee]    Script Date: 12-01-2026 03:13:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Employee](
+	[EmployeeId] [int] IDENTITY(1,1) NOT NULL,
+	[EmployeeName] [varchar](150) NOT NULL,
+	[EmployeeCity] [varchar](100) NOT NULL,
+	[Email] [varchar](150) NOT NULL,
+	[DateOfBirth] [date] NOT NULL,
+	[ContactNo] [varchar](15) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[EmployeeId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Experience]    Script Date: 12-01-2026 03:13:04 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Experience](
+	[ExperienceId] [int] IDENTITY(1,1) NOT NULL,
+	[EmployeeId] [int] NOT NULL,
+	[CompanyName] [varchar](200) NOT NULL,
+	[StartDate] [date] NOT NULL,
+	[EndDate] [date] NULL,
+	[YearOfExperience] [decimal](5, 2) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ExperienceId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Experience]  WITH CHECK ADD  CONSTRAINT [FK_Experience_Employee] FOREIGN KEY([EmployeeId])
+REFERENCES [dbo].[Employee] ([EmployeeId])
+GO
+ALTER TABLE [dbo].[Experience] CHECK CONSTRAINT [FK_Experience_Employee]
+GO
+USE [master]
+GO
+ALTER DATABASE [Kolte_Tech_MachineTest] SET  READ_WRITE 
+GO

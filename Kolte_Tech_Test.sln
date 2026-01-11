@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32210.238
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kolte_Tech_Test", "Kolte_Tech_Test\Kolte_Tech_Test.csproj", "{B8C1EA0B-A3BE-4560-8B88-A52A01D6E8D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kolte_Tech_Test.Data", "Kolte_Tech_Test.Data\Kolte_Tech_Test.Data.csproj", "{71C57B0A-D15A-44AD-8BC2-B4F0D86086C2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B8C1EA0B-A3BE-4560-8B88-A52A01D6E8D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B8C1EA0B-A3BE-4560-8B88-A52A01D6E8D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B8C1EA0B-A3BE-4560-8B88-A52A01D6E8D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B8C1EA0B-A3BE-4560-8B88-A52A01D6E8D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71C57B0A-D15A-44AD-8BC2-B4F0D86086C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71C57B0A-D15A-44AD-8BC2-B4F0D86086C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71C57B0A-D15A-44AD-8BC2-B4F0D86086C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71C57B0A-D15A-44AD-8BC2-B4F0D86086C2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B8BCE565-4036-404E-88DC-F80DB4F3C864}
+	EndGlobalSection
+EndGlobal
