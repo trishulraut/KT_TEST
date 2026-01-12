@@ -17,6 +17,7 @@ $(document).on('input', '#txtEmpnumber', function () {
 });
 
 var EmpExpericeDetaila = function () {
+
     $("#expGrid tbody").append(`
           <tr>
             <td><input class='form-control company' placeholder="e.g. Rahul Sharma" /></td>
@@ -33,7 +34,6 @@ $("#btnReport").click(function () {
     $("#reportModal").modal("show");
 })
 $("#btnAddExp").click(function () {
-    $("#EmployeeId").val(0);
     EmpExpericeDetaila();
 });
 
@@ -57,6 +57,9 @@ $(document).on("change", ".end", function () {
 });
 
 $("#btnAdd").click(function () {
+    ClearData();
+    $("#expGrid tbody").empty();
+    $("#EmployeeId").val(0);
     EmpExpericeDetaila();
     $("#empModal").modal("show");
 });
@@ -265,7 +268,7 @@ function Report() {
             $("#Reporttable tbody").empty();
 
             $.each(res, function (i, emp) {
-               
+
                 var row = `<tr>
                 <td>${emp.EmployeeName}</td>
                 <td>${emp.EmployeeCity}</td>
