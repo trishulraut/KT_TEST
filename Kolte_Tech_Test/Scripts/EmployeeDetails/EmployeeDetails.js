@@ -224,7 +224,7 @@ var EditEmployee = function (id) {
 }
 
 var ClearData = function () {
-    $("#EmployeeId").val(0);
+   
     $("#txtEmpName").val("");
     $("#txtEmpcity").val("");
     $("#txtEmpemail").val("");
@@ -235,7 +235,6 @@ var ClearData = function () {
 }
 
 $("#btnClear").click(function () {
-    $("#EmployeeId").val(0);
     $("#txtEmpName").val("");
     $("#txtEmpcity").val("");
     $("#txtEmpemail").val("");
