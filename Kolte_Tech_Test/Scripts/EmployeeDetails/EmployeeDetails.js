@@ -34,6 +34,7 @@ $("#btnReport").click(function () {
     $("#reportModal").modal("show");
 })
 $("#btnAddExp").click(function () {
+  
     EmpExpericeDetaila();
 });
 
@@ -57,9 +58,10 @@ $(document).on("change", ".end", function () {
 });
 
 $("#btnAdd").click(function () {
-    ClearData();
+   
     $("#expGrid tbody").empty();
     $("#EmployeeId").val(0);
+    ClearData();
     EmpExpericeDetaila();
     $("#empModal").modal("show");
 });
@@ -223,15 +225,14 @@ var EditEmployee = function (id) {
 
 }
 
-var ClearData = function () {
-   
+var ClearData = function () {   
     $("#txtEmpName").val("");
     $("#txtEmpcity").val("");
     $("#txtEmpemail").val("");
     $("#txtEmpDob").val("");
     $("#txtEmpnumber").val("");
     $("#expGrid tbody").empty();
-    EmpExpericeDetaila();
+   
 }
 
 $("#btnClear").click(function () {
